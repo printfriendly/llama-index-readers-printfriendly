@@ -10,7 +10,7 @@ pip install -U llama-index-readers-printfriendly
 
 ## Get an API key
 
-Get a free key at [printfriendly.com/me/api-key](https://www.printfriendly.com/me/api-key). The free plan includes 100 documents a month and needs no card. Paid plans include more.
+Get a key at [printfriendly.com/me/api-key](https://www.printfriendly.com/me/api-key). Every plan starts with a 14-day free trial that includes 100 documents.
 
 ```bash
 export PRINTFRIENDLY_API_KEY="your key"
@@ -122,7 +122,7 @@ except PrintFriendlyError as error:
     print(error.request_id)  # quote this to PrintFriendly support
 ```
 
-- **Rate limits.** Free keys allow 10 requests a minute. On a `429` the reader waits for the time in `Retry-After` and tries again, up to `max_retries` times. If the API asks for more than 60 seconds, the reader raises instead of blocking.
+- **Rate limits.** A key allows 120 requests a minute, or 10 on the Free plan, which ends on January 15, 2027. On a `429` the reader waits for the time in `Retry-After` and tries again, up to `max_retries` times. If the API asks for more than 60 seconds, the reader raises instead of blocking.
 - **Retryable errors.** Errors the API marks `retryable` (a page that timed out, for example) are retried with a short backoff, up to `max_retries` times. A dropped connection is retried too. A read timeout is not, because the document may already have been counted.
 - **Everything else raises at once**, with the API's error code and message: `invalid_parameters`, `fetch_failed`, `parse_failed`, `content_blocked`, `render_failed` and so on.
 - **`continue_on_failure=True`** skips pages that fail one by one. Key and plan errors (`api_key_required`, `invalid_api_key`, `subscription_inactive`, `limit_exceeded`, `quota_exceeded`) still raise, because every later page would fail the same way.

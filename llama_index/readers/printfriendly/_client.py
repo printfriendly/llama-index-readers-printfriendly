@@ -170,8 +170,8 @@ def resolve_api_key(api_key: str | None) -> str:
     if not key:
         raise ValueError(
             "A PrintFriendly API key is required. Pass api_key=... or set the "
-            f"{API_KEY_ENV_VAR} environment variable. Get a free key (100 "
-            f"documents a month) at {API_KEY_URL}"
+            f"{API_KEY_ENV_VAR} environment variable. Get a key at "
+            f"{API_KEY_URL} (every plan starts with a 14-day free trial)"
         )
     return key
 

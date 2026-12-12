@@ -48,7 +48,7 @@ Adds a short note and one entry under "Data Loaders" in the community integratio
 
 - Package: `llama-index-readers-printfriendly` (import `llama_index.readers.printfriendly`)
 - Repo: https://github.com/printfriendly/llama-index-readers-printfriendly
-- What it does: `PrintFriendlyReader(BasePydanticReader)` turns web page URLs into `Document`s of clean Markdown through the PrintFriendly API (https://www.printfriendly.com/api). Free key, 100 documents a month.
+- What it does: `PrintFriendlyReader(BasePydanticReader)` turns web page URLs into `Document`s of clean Markdown through the PrintFriendly API (https://www.printfriendly.com/api). Every plan starts with a 14-day free trial.
 
 This is a docs-only change: no new package and no `pyproject.toml` in this repo.
 

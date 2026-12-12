@@ -38,8 +38,8 @@ class PrintFriendlyReader(BasePydanticReader):
     `Document` whose id is the URL, so loading the same page again updates it in
     a docstore instead of adding a copy.
 
-    Get a free API key (100 documents a month) at
-    https://www.printfriendly.com/me/api-key.
+    Get an API key at https://www.printfriendly.com/me/api-key (every plan
+    starts with a 14-day free trial).
 
     Args:
         api_key: PrintFriendly API key. Defaults to the ``PRINTFRIENDLY_API_KEY``
@@ -67,8 +67,9 @@ class PrintFriendlyReader(BasePydanticReader):
         documents = reader.load_data(urls=["https://en.wikipedia.org/wiki/Eclipse"])
         ```
 
-    Pages are read one at a time, in the order given. A free key allows 10
-    requests a minute; on a 429 the reader waits for ``Retry-After`` and tries
+    Pages are read one at a time, in the order given. A key allows 120
+    requests a minute (10 on the Free plan, which ends on January 15, 2027);
+    on a 429 the reader waits for ``Retry-After`` and tries
     again, up to ``max_retries`` times. Only a successful read counts as a
     document on your plan.
 
